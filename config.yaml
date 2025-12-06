@@ -1,0 +1,10 @@
+# Configuration for models and data paths
+app:
+  env: development
+  data_path: ./data/Retail_Transactions_Dataset.csv
+  outputs_path: ./outputs
+models:
+  forecast_path: ./models/forecast_model.pkl
+  training:
+    epochs: 10
+    batch_size: 32

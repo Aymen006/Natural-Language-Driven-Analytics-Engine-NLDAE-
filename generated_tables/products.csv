@@ -1,0 +1,82 @@
+product_id,product_name,product_category,unit_price,cost_price
+1,Air Freshener,General,28.52,21.99
+2,Apple,Fruits,20.07,15.7
+3,Baby Wipes,General,29.44,23.19
+4,Banana,Fruits,27.2,18.76
+5,Bath Towels,General,7.06,4.36
+6,Bbq Sauce,General,4.64,3.78
+7,Beef,Meat,23.89,18.72
+8,Bread,Bakery,11.38,7.15
+9,Broom,General,4.76,2.85
+10,Butter,General,7.6,6.18
+11,Canned Soup,General,18.59,11.63
+12,Carrots,General,6.73,5.37
+13,Cereal,General,21.47,17.38
+14,Cereal Bars,General,10.14,8.26
+15,Cheese,Dairy,25.97,20.21
+16,Chicken,Meat,25.97,17.56
+17,Chips,General,11.63,8.03
+18,Cleaning Rags,General,7.99,4.31
+19,Cleaning Spray,General,20.24,10.35
+20,Coffee,General,5.89,3.11
+21,Deodorant,General,10.35,6.8
+22,Diapers,General,9.67,7.32
+23,Dish Soap,Household,7.65,6.33
+24,Dishware,General,16.11,8.56
+25,Dustpan,General,28.62,18.95
+26,Eggs,General,13.27,10.68
+27,Extension Cords,General,9.32,6.04
+28,Feminine Hygiene Products,General,28.46,18.98
+29,Garden Hose,General,10.52,7.68
+30,Hair Gel,General,11.57,9.02
+31,Hand Sanitizer,General,20.84,14.66
+32,Honey,General,29.63,21.61
+33,Ice Cream,General,26.07,15.64
+34,Insect Repellent,General,18.54,10.87
+35,Iron,General,9.91,5.91
+36,Ironing Board,General,3.75,2.29
+37,Jam,General,14.94,7.8
+38,Ketchup,General,7.7,4.3
+39,Laundry Detergent,Household,19.84,11.28
+40,Lawn Mower,General,21.02,11.71
+41,Light Bulbs,General,22.74,11.52
+42,Mayonnaise,General,15.74,12.71
+43,Milk,Dairy,13.17,9.13
+44,Mop,General,7.73,5.14
+45,Mustard,General,7.98,6.51
+46,Olive Oil,General,5.53,3.63
+47,Onions,General,13.63,7.61
+48,Orange,Fruits,13.82,7.24
+49,Pancake Mix,General,14.14,11.81
+50,Paper Towels,General,22.38,15.83
+51,Pasta,General,13.54,10.04
+52,Peanut Butter,General,21.6,14.52
+53,Pickles,General,5.24,3.37
+54,Plant Fertilizer,General,14.9,12.34
+55,Potatoes,General,23.92,19.72
+56,Power Strips,General,26.87,22.7
+57,Razors,General,19.49,16.47
+58,Rice,General,12.82,8.46
+59,Salmon,General,25.44,17.74
+60,Shampoo,Household,29.43,21.77
+61,Shaving Cream,General,13.43,8.11
+62,Shower Gel,General,15.83,10.46
+63,Shrimp,General,16.56,10.13
+64,Soap,Household,21.84,15.59
+65,Soda,General,22.06,18.39
+66,Spinach,General,23.95,15.11
+67,Sponges,General,19.99,12.26
+68,Syrup,General,15.35,11.42
+69,Tea,General,19.6,11.19
+70,Tissues,General,27.93,15.68
+71,Toilet Paper,General,15.27,8.06
+72,Tomatoes,General,19.5,11.24
+73,Toothbrush,General,22.46,11.32
+74,Toothpaste,General,12.23,8.48
+75,Trash Bags,General,6.56,3.76
+76,Trash Cans,General,19.41,10.17
+77,Tuna,General,23.37,17.47
+78,Vacuum Cleaner,General,25.26,18.08
+79,Vinegar,General,23.95,14.91
+80,Water,General,23.69,18.61
+81,Yogurt,Dairy,22.52,12.52

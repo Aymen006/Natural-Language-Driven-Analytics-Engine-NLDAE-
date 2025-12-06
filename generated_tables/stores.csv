@@ -1,0 +1,61 @@
+store_id,city,store_type,region
+36,Los Angeles,Warehouse Club,West Coast
+52,San Francisco,Specialty Store,West Coast
+26,Houston,Department Store,South
+15,Chicago,Pharmacy,Midwest
+28,Houston,Specialty Store,South
+29,Houston,Supermarket,South
+10,Boston,Specialty Store,East Coast
+16,Chicago,Specialty Store,Midwest
+7,Boston,Convenience Store,East Coast
+8,Boston,Department Store,East Coast
+46,New York,Specialty Store,East Coast
+45,New York,Pharmacy,East Coast
+60,Seattle,Warehouse Club,West Coast
+54,San Francisco,Warehouse Club,West Coast
+49,San Francisco,Convenience Store,West Coast
+40,Miami,Specialty Store,South
+50,San Francisco,Department Store,West Coast
+48,New York,Warehouse Club,East Coast
+14,Chicago,Department Store,Midwest
+27,Houston,Pharmacy,South
+38,Miami,Department Store,South
+21,Dallas,Pharmacy,South
+43,New York,Convenience Store,East Coast
+24,Dallas,Warehouse Club,South
+25,Houston,Convenience Store,South
+17,Chicago,Supermarket,Midwest
+53,San Francisco,Supermarket,West Coast
+42,Miami,Warehouse Club,South
+13,Chicago,Convenience Store,Midwest
+23,Dallas,Supermarket,South
+2,Atlanta,Department Store,South
+4,Atlanta,Specialty Store,South
+19,Dallas,Convenience Store,South
+31,Los Angeles,Convenience Store,West Coast
+56,Seattle,Department Store,West Coast
+30,Houston,Warehouse Club,South
+39,Miami,Pharmacy,South
+34,Los Angeles,Specialty Store,West Coast
+58,Seattle,Specialty Store,West Coast
+33,Los Angeles,Pharmacy,West Coast
+59,Seattle,Supermarket,West Coast
+44,New York,Department Store,East Coast
+20,Dallas,Department Store,South
+3,Atlanta,Pharmacy,South
+41,Miami,Supermarket,South
+55,Seattle,Convenience Store,West Coast
+6,Atlanta,Warehouse Club,South
+32,Los Angeles,Department Store,West Coast
+37,Miami,Convenience Store,South
+57,Seattle,Pharmacy,West Coast
+35,Los Angeles,Supermarket,West Coast
+51,San Francisco,Pharmacy,West Coast
+9,Boston,Pharmacy,East Coast
+1,Atlanta,Convenience Store,South
+22,Dallas,Specialty Store,South
+47,New York,Supermarket,East Coast
+18,Chicago,Warehouse Club,Midwest
+11,Boston,Supermarket,East Coast
+5,Atlanta,Supermarket,South
+12,Boston,Warehouse Club,East Coast
