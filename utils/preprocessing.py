@@ -4,6 +4,7 @@ import os
 import ast
 import random
 import pandas as pd
+from typing import Dict, Tuple, List, Any
 from utils.cleaning_pipeline import clean_transactions
 
 INPUT_CSV = "./data/Retail_Transactions_Dataset.csv"
@@ -14,12 +15,16 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 # ---------- HELPERS ----------
 
 def load_and_clean() -> pd.DataFrame:
+    """Loads the raw dataset and applies the cleaning pipeline."""
+    if not os.path.exists(INPUT_CSV):
+        raise FileNotFoundError(f"Input data not found at {INPUT_CSV}")
+    
     df_raw = pd.read_csv(INPUT_CSV)
     df = clean_transactions(df_raw)
     return df
 
 
-def parse_product_list(x):
+def parse_product_list(x: Any) -> List[str]:
     """
     Product column is a string like "['Apple', 'Milk']".
     Convert it to a Python list: ['Apple', 'Milk'].
@@ -34,40 +39,37 @@ def parse_product_list(x):
 
 def assign_product_category(product_name: str) -> str:
     """
-    Very simple heuristic category assignment.
-    You can extend this mapping as you like.
+    Heuristic category assignment based on keywords.
     """
     p = product_name.lower()
     if any(k in p for k in ["milk", "yogurt", "cheese"]):
         return "Dairy"
-    if any(k in p for k in ["apple", "banana", "orange", "berry"]):
+    if any(k in p for k in ["apple", "banana", "orange", "berry", "grape", "fruit"]):
         return "Fruits"
     if any(k in p for k in ["bread", "croissant", "bun", "loaf"]):
         return "Bakery"
-    if any(k in p for k in ["chicken", "beef", "pork", "fish"]):
+    if any(k in p for k in ["chicken", "beef", "pork", "fish", "meat"]):
         return "Meat"
-    if any(k in p for k in ["soap", "shampoo", "detergent"]):
+    if any(k in p for k in ["soap", "shampoo", "detergent", "cleaner"]):
         return "Household"
+    if any(k in p for k in ["soda", "juice", "water", "tea", "coffee"]):
+        return "Beverages"
     return "General"
 
 
-def split_quantity(total_items: int, num_products: int):
+def split_quantity(total_items: int, num_products: int) -> List[int]:
     """
-    Given total_items for an order, and number of distinct products in that order,
-    split total_items into per-product quantities (integers >= 1) that sum to total_items.
+    Distributes total_items across num_products.
     """
     if num_products <= 0:
         return []
 
-    # Ensure at least 1 per product
     if total_items < num_products:
-        # fallback: 1 each, clipped
         return [1] * num_products
 
     quantities = [1] * num_products
     remaining = total_items - num_products
 
-    # Randomly distribute the remaining quantity
     for i in range(num_products):
         if remaining <= 0:
             break
@@ -75,7 +77,6 @@ def split_quantity(total_items: int, num_products: int):
         quantities[i] += add
         remaining -= add
 
-    # If something still remains, assign it to last product
     if remaining > 0:
         quantities[-1] += remaining
 
@@ -84,15 +85,13 @@ def split_quantity(total_items: int, num_products: int):
 
 # ---------- PRODUCTS TABLE ----------
 
-def generate_products_table(df: pd.DataFrame):
-    # Parse product lists
+def generate_products_table(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict, Dict, Dict]:
+    """Generates the products dimension table."""
     df_local = df.copy()
     df_local["product_list"] = df_local["product"].apply(parse_product_list)
 
-    # Collect all unique product names across all orders
     all_products = sorted({p for plist in df_local["product_list"] for p in plist})
 
-    # Assign synthetic unit and cost prices
     unit_prices = [round(random.uniform(3.0, 30.0), 2) for _ in all_products]
     cost_prices = [round(up * random.uniform(0.5, 0.85), 2) for up in unit_prices]
     categories = [assign_product_category(p) for p in all_products]
@@ -105,7 +104,6 @@ def generate_products_table(df: pd.DataFrame):
         "cost_price": cost_prices,
     })
 
-    # Maps for later use
     product_to_id = dict(zip(products_df["product_name"], products_df["product_id"]))
     product_to_price = dict(zip(products_df["product_name"], products_df["unit_price"]))
     product_to_cost = dict(zip(products_df["product_name"], products_df["cost_price"]))
@@ -115,7 +113,8 @@ def generate_products_table(df: pd.DataFrame):
 
 # ---------- STORES TABLE ----------
 
-def generate_stores_table(df: pd.DataFrame):
+def generate_stores_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Generates the stores dimension table."""
     stores_df = df[["store_id", "city", "store_type", "region"]] \
         .drop_duplicates() \
         .reset_index(drop=True)
@@ -124,7 +123,8 @@ def generate_stores_table(df: pd.DataFrame):
 
 # ---------- PROMOTIONS TABLE ----------
 
-def generate_promotions_table(df: pd.DataFrame):
+def generate_promotions_table(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict]:
+    """Generates the promotions dimension table."""
     promotions = df["promotion"].dropna().unique()
     promotions_df = pd.DataFrame({
         "promotion_id": range(1, len(promotions) + 1),
@@ -141,7 +141,8 @@ def generate_order_lines_table(
     product_to_id: dict,
     product_to_price: dict,
     product_to_cost: dict,
-):
+) -> Tuple[pd.DataFrame, Dict, Dict]:
+    """Generates the order lines fact table."""
     order_lines = []
     order_totals = {}
     order_profit = {}
@@ -197,7 +198,8 @@ def generate_orders_table(
     promo_map: dict,
     order_totals: dict,
     order_profit: dict,
-):
+) -> pd.DataFrame:
+    """Generates the sale orders fact table."""
     orders_df = df.rename(columns={
         "transaction_id": "order_id",
         "date": "order_date",
@@ -207,7 +209,6 @@ def generate_orders_table(
     orders_df["total_cost"] = orders_df["order_id"].map(order_totals)
     orders_df["order_profit"] = orders_df["order_id"].map(order_profit)
 
-    # Basket size = number of products in the order
     orders_df["basket_size"] = orders_df["product"].apply(
         lambda x: len(parse_product_list(x))
     )
@@ -235,20 +236,13 @@ def generate_orders_table(
 
 # ---------- CUSTOMERS TABLE ----------
 
-def generate_customers_table(df: pd.DataFrame, orders_df: pd.DataFrame):
-    """
-    Build enriched customer table:
-    - first_purchase
-    - last_purchase
-    - total_spent
-    - total_orders
-    """
-
+def generate_customers_table(df: pd.DataFrame, orders_df: pd.DataFrame) -> pd.DataFrame:
+    """Builds an enriched customer dimension table."""
     orders_group = orders_df.groupby("customer_id")
     meta_group = df.groupby("customer_id")
 
     customers_df = pd.DataFrame({
-        "customer_id": orders_group.groups.keys(),
+        "customer_id": list(orders_group.groups.keys()),
         "customer_name": meta_group["customer_name"].first(),
         "customer_category": meta_group["customer_category"].first(),
         "city": meta_group["city"].first(),
@@ -264,7 +258,8 @@ def generate_customers_table(df: pd.DataFrame, orders_df: pd.DataFrame):
 
 # ---------- MAIN PIPELINE ----------
 
-def generate_all_tables():
+def generate_all_tables() -> Dict[str, int]:
+    """Executes the full table generation pipeline."""
     print("🔄 Loading and cleaning data...")
     df = load_and_clean()
 
